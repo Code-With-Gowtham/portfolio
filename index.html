@@ -138,10 +138,7 @@
     <!-- Projects -->
     <section class="projects" id="projects">
       <h2>Projects</h2>
-      <div class="projects-grid" id="projects-list">
-       
-        </div>
-      </div>
+      <div class="projects-grid" id="projects-list"></div>
     </section>
 
     <!-- Tools Section -->
@@ -151,13 +148,16 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" height="36" alt="GitHub" style="margin:0 10px;" />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="36" alt="Git" style="margin:0 10px;" />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" height="30" alt="Docker" style="margin:0 10px;" />
+</div>
 
     <!-- Contact Section -->
 <section class="contact" id="contact">
   <h2 class="contact-title">Contact</h2>
   <div class="contact-container">
     <p>I'm always open to new opportunities, collaborations, or just a friendly chat! Reach out to me through any of the platforms below:</p>
-    <form class="contact-form" action="mailto:gowthamvicky2526@gmail.com" method="POST" enctype="text/plain">
+    <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact" />
+      <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
       <input type="text" name="name" placeholder="Your Name" required />
       <input type="email" name="email" placeholder="Your Email" required />
       <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
