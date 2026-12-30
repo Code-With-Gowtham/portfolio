@@ -2,6 +2,10 @@
 const username = "Code-With-Gowtham";
 const excludeRepo = "Code-With-Gowtham";
 
+// Repositories that never appear as project cards, even when pinned on GitHub
+const hiddenProjects = ["react-application"];
+const isShown = repo => !hiddenProjects.includes(repo.name);
+
 // Card text for each repository, keyed by its GitHub name.
 // Repositories not listed here show their GitHub description and main language.
 const projectDetails = {
@@ -34,12 +38,6 @@ const projectDetails = {
     description:
       "A college management platform for students, courses, attendance and marks, with admin, faculty and student roles and an analytics dashboard.",
     tech: ["React", "FastAPI", "MySQL", "JWT"]
-  },
-  "react-application": {
-    title: "React Practice App",
-    description:
-      "A small app for practising React fundamentals: page routing, reusable components and shared state with Redux Toolkit.",
-    tech: ["React", "Redux Toolkit", "React Router", "Vite"]
   },
   "portfolio": {
     title: "Portfolio Website",
@@ -101,10 +99,10 @@ async function showProjects() {
     // Pinned repositories require the Netlify function; use public repos on static hosts.
     let projects;
     try {
-      projects = await fetchPinnedRepos();
+      projects = (await fetchPinnedRepos()).filter(isShown);
     } catch (error) {
       console.warn("Pinned repositories unavailable; showing public repositories instead.", error);
-      projects = (await publicRequest).slice(0, 6).map(repo => ({
+      projects = (await publicRequest).filter(isShown).slice(0, 6).map(repo => ({
         name: repo.name,
         description: repo.description || "Explore this project.",
         html_url: repo.html_url,
