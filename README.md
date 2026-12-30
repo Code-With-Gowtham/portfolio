@@ -81,6 +81,6 @@ The contact form only works on the deployed site.
 
 ## Contact
 
-- [LinkedIn](https://www.linkedin.com/in/gowtham-p-3372682a7)
+- [LinkedIn](https://www.linkedin.com/in/p--gowtham/)
 - [GitHub](https://github.com/Code-With-Gowtham)
 - [Contact form](https://gowthamporfolio.netlify.app/#contact)
