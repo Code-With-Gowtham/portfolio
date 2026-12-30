@@ -2,69 +2,109 @@
 const username = "Code-With-Gowtham";
 const excludeRepo = "Code-With-Gowtham";
 
-async function fetchGithub() {
+// Card text for each repository, keyed by its GitHub name.
+// Repositories not listed here show their GitHub description and main language.
+const projectDetails = {
+  "Product-price-Intelligence": {
+    title: "NEXBUY – Product Price Intelligence",
+    liveUrl: "https://nexbuy-iov2.onrender.com",
+    image: "images/nexbuy.webp",
+    note: "The demo may take up to a minute to start.",
+    description:
+      "Compares product prices across stores, tracks price history and sends target-price alerts. Recommends products using TF-IDF text similarity.",
+    tech: ["Python", "FastAPI", "scikit-learn", "MySQL", "JavaScript"]
+  },
+  "NextPulse_CRM": {
+    title: "ClientComb CRM",
+    liveUrl: "https://clientcomb-crm.onrender.com",
+    image: "images/clientcomb.webp",
+    note: "The demo may take up to a minute to start.",
+    description:
+      "A CRM for managing leads, customers and deals, with a Kanban pipeline, GST quotations and invoices, role-based access and an optional AI assistant.",
+    tech: ["Python", "FastAPI", "MySQL", "JavaScript", "Claude API"]
+  },
+  "Advanced-Time-Table-Generator-": {
+    title: "Advanced Timetable Generator",
+    description:
+      "A desktop app that builds timetables for multiple classes with constraint-based scheduling, prevents teacher clashes and exports to PDF and Excel.",
+    tech: ["Electron", "React", "Node.js", "SQLite"]
+  },
+  "Student_management": {
+    title: "Vertex Engineering College OS",
+    description:
+      "A college management platform for students, courses, attendance and marks, with admin, faculty and student roles and an analytics dashboard.",
+    tech: ["React", "FastAPI", "MySQL", "JWT"]
+  },
+  "react-application": {
+    title: "React Practice App",
+    description:
+      "A small app for practising React fundamentals: page routing, reusable components and shared state with Redux Toolkit.",
+    tech: ["React", "Redux Toolkit", "React Router", "Vite"]
+  },
+  "portfolio": {
+    title: "Portfolio Website",
+    liveUrl: "https://gowthamporfolio.netlify.app/",
+    image: "images/portfolio.webp",
+    description:
+      "This website. It loads my pinned GitHub projects through a Netlify serverless function and the GitHub GraphQL API.",
+    tech: ["HTML", "CSS", "JavaScript", "Netlify Functions"]
+  }
+};
+
+async function fetchPublicRepos() {
+  const allRepos = [];
+
+  for (let page = 1; ; page++) {
+    const response = await fetch(
+      `https://api.github.com/users/${username}/repos?sort=updated&per_page=100&page=${page}`
+    );
+
+    if (!response.ok) {
+      throw new Error(`GitHub repositories returned ${response.status}.`);
+    }
+
+    const repos = await response.json();
+    allRepos.push(...repos);
+    if (repos.length < 100) break;
+  }
+
+  return allRepos.filter(repo => !repo.fork && repo.name !== excludeRepo);
+}
+
+async function fetchPinnedRepos() {
+  const response = await fetch("/.netlify/functions/pinned-repos");
+
+  if (!response.ok) {
+    throw new Error(`Pinned repositories returned ${response.status}.`);
+  }
+
+  const repos = await response.json();
+  if (!Array.isArray(repos)) {
+    throw new Error("Pinned repositories response is invalid.");
+  }
+  return repos;
+}
+
+async function showProjects() {
   const grid = document.getElementById("projects-list");
-  const count = document.getElementById("projects-count");
-  const skills = document.getElementById("skills");
+
+  // The two requests are independent, so one failing does not affect the other
+  const publicRequest = fetchPublicRepos();
+  publicRequest
+    .then(repos => {
+      document.getElementById("projects-count").textContent = repos.length;
+      document.getElementById("stats").hidden = false;
+    })
+    .catch(error => console.warn("Repository count unavailable.", error));
 
   try {
-    // 1. Load profile details
-    const profileResponse = await fetch(
-      `https://api.github.com/users/${username}`
-    );
-
-    if (!profileResponse.ok) {
-      throw new Error("Unable to load GitHub profile.");
-    }
-
-    const user = await profileResponse.json();
-
-    document.getElementById("avatar").src = user.avatar_url;
-    document.getElementById("name").textContent =
-      user.name || user.login;
-
-    // 2. Load public repositories for the project count and static-host fallback
-    let allRepos = [];
-    let page = 1;
-
-    while (true) {
-      const response = await fetch(
-        `https://api.github.com/users/${username}/repos?sort=updated&per_page=100&page=${page}`
-      );
-
-      if (!response.ok) {
-        throw new Error("Unable to load repository count.");
-      }
-
-      const repos = await response.json();
-      allRepos.push(...repos);
-
-      if (repos.length < 100) break;
-      page++;
-    }
-
-    const publicRepos = allRepos.filter(
-      repo => !repo.fork && repo.name !== excludeRepo
-    );
-    count.textContent = publicRepos.length;
-
     // Pinned repositories require the Netlify function; use public repos on static hosts.
     let projects;
     try {
-      const pinnedResponse = await fetch("/.netlify/functions/pinned-repos");
-
-      if (!pinnedResponse.ok) {
-        throw new Error(`Pinned repositories returned ${pinnedResponse.status}.`);
-      }
-
-      const pinnedRepos = await pinnedResponse.json();
-      if (!Array.isArray(pinnedRepos)) {
-        throw new Error("Pinned repositories response is invalid.");
-      }
-      projects = pinnedRepos;
+      projects = await fetchPinnedRepos();
     } catch (error) {
       console.warn("Pinned repositories unavailable; showing public repositories instead.", error);
-      projects = publicRepos.slice(0, 6).map(repo => ({
+      projects = (await publicRequest).slice(0, 6).map(repo => ({
         name: repo.name,
         description: repo.description || "Explore this project.",
         html_url: repo.html_url,
@@ -73,15 +113,47 @@ async function fetchGithub() {
       }));
     }
 
-    // 3. Display pinned repositories or the static-host fallback
+    // Display pinned repositories or the static-host fallback
     grid.replaceChildren();
 
+    // Projects with a screenshot come first so the rows stay even
+    const hasImage = repo => Boolean(projectDetails[repo.name]?.image);
+    projects.sort((a, b) => hasImage(b) - hasImage(a));
+
     projects.forEach(repo => {
-      const card = document.createElement("div");
+      const details = projectDetails[repo.name] || {};
+      const projectTitle = details.title || repo.name.replace(/[-_]+/g, " ").trim();
+
+      const card = document.createElement("article");
       card.className = "project-card";
 
+      if (details.image) {
+        const image = document.createElement("img");
+        image.className = "project-image";
+        image.src = details.image;
+        image.alt = `Screenshot of ${projectTitle}`;
+        image.width = 800;
+        image.height = 500;
+        image.loading = "lazy";
+        card.appendChild(image);
+      }
+
       const title = document.createElement("h3");
-      title.textContent = repo.name;
+      title.textContent = projectTitle;
+
+      const description = document.createElement("p");
+      description.className = "project-description";
+      description.textContent = details.description || repo.description;
+
+      const techList = document.createElement("ul");
+      techList.className = "project-tech";
+      const tech =
+        details.tech || (repo.language !== "Not specified" ? [repo.language] : []);
+      tech.forEach(name => {
+        const item = document.createElement("li");
+        item.textContent = name;
+        techList.appendChild(item);
+      });
 
       const actions = document.createElement("div");
       actions.className = "project-actions";
@@ -90,12 +162,15 @@ async function fetchGithub() {
       repoLink.href = repo.html_url;
       repoLink.target = "_blank";
       repoLink.rel = "noopener noreferrer";
-      repoLink.textContent = "View Repo";
+      repoLink.textContent = "View Code";
+      repoLink.setAttribute("aria-label", `View code for ${projectTitle}`);
       actions.appendChild(repoLink);
 
-      if (repo.homepage_url) {
+      // The Website field on GitHub wins; liveUrl is used when it is empty
+      const liveAddress = repo.homepage_url || details.liveUrl;
+      if (liveAddress) {
         try {
-          const liveUrl = new URL(repo.homepage_url);
+          const liveUrl = new URL(liveAddress);
           if (liveUrl.protocol !== "https:" && liveUrl.protocol !== "http:") {
             throw new Error("Live project URL must use HTTP or HTTPS.");
           }
@@ -104,35 +179,26 @@ async function fetchGithub() {
           liveLink.href = liveUrl.href;
           liveLink.target = "_blank";
           liveLink.rel = "noopener noreferrer";
-          liveLink.textContent = "LIVE LINK";
+          liveLink.className = "live-link";
+          liveLink.textContent = "Live Demo";
+          liveLink.setAttribute("aria-label", `Live demo of ${projectTitle}`);
           actions.appendChild(liveLink);
         } catch (error) {
           console.warn(`Ignoring invalid live URL for ${repo.name}.`, error);
         }
       }
 
-      card.append(title, actions);
+      card.append(title, description);
+      if (tech.length > 0) card.appendChild(techList);
+      if (details.note) {
+        const note = document.createElement("p");
+        note.className = "project-note";
+        note.textContent = details.note;
+        card.appendChild(note);
+      }
+      card.appendChild(actions);
       grid.appendChild(card);
     });
-
-    // 4. Show languages from the displayed projects
-    if (skills) {
-      skills.replaceChildren();
-
-      const languages = [
-        ...new Set(
-          projects
-            .map(repo => repo.language)
-            .filter(language => language && language !== "Not specified")
-        )
-      ];
-
-      languages.forEach(language => {
-        const tag = document.createElement("span");
-        tag.textContent = language;
-        skills.appendChild(tag);
-      });
-    }
 
     if (projects.length === 0) {
       grid.textContent = "No pinned repositories found.";
@@ -145,7 +211,7 @@ async function fetchGithub() {
   }
 }
 
-fetchGithub();
+showProjects();
 
 const sections = document.querySelectorAll("section");
 
@@ -165,4 +231,25 @@ if ("IntersectionObserver" in window) {
   sections.forEach(section => sectionObserver.observe(section));
 } else {
   sections.forEach(section => section.classList.add("visible"));
+}
+
+// Highlight the menu link for the section being read
+const menuLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+if ("IntersectionObserver" in window) {
+  const menuObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        const link = [...menuLinks].find(
+          item => item.getAttribute("href") === `#${entry.target.id}`
+        );
+        if (!link) return;
+        if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    },
+    { rootMargin: "-40% 0px -59% 0px" }
+  );
+
+  sections.forEach(section => menuObserver.observe(section));
 }

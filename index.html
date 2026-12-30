@@ -4,30 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <title>Gowtham Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <meta name="description" content="Portfolio of Gowtham, a Full Stack Developer and AI/ML enthusiast working with Python, FastAPI, React and Machine Learning." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gowthamporfolio.netlify.app/" />
+    <meta property="og:title" content="Gowtham | AI / ML Engineer" />
+    <meta property="og:description" content="Projects, internships and skills in Python, FastAPI, React and Machine Learning." />
+    <meta property="og:image" content="https://gowthamporfolio.netlify.app/images/social-preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>document.documentElement.classList.add("js");</script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
-
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">GOWTHAM</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="resume.html" id="nav-resume" target="_blank">Resume</a></li>
-      </ul>
-    </div>
-  </nav>
+    <nav class="navbar" aria-label="Main">
+      <div class="nav-container">
+        <a href="#hero" class="nav-logo">GOWTHAM</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#internships">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="resume.html" id="nav-resume" target="_blank">Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+
     <!-- Hero -->
     <section class="hero" id="hero">
       <div class="hero-left">
-        <h2 class="hero-title">Hello, I’m <span id="name">Gowtham</span></h2>
-        <h1 id="title">AI / ML Engineer </h1>
+        <p class="hero-title">Hello, I’m <span id="name">Gowtham</span></p>
+        <h1 id="title">AI / ML Engineer</h1>
+        <p class="hero-tagline">I build intelligent, user-friendly applications with Python, FastAPI, React and Machine Learning.</p>
         <div class="cta">
-          <a href="#projects" class="btn primary project">My Projects</a>
+          <a href="#projects" class="btn primary">My Projects</a>
           <a id="resumeBtn" target="_blank" class="btn outline" href="resume.html">Resume</a>
           <a class="btn outline" href="https://github.com/Code-With-Gowtham" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-github" aria-hidden="true"></i> GitHub
@@ -35,58 +46,75 @@
         </div>
       </div>
       <div class="hero-right">
-        <div class="avatar-container">
-          <img
-            id="avatar"
-          />
-          <div class="glow-ring"></div>
-        </div>
+        <img id="avatar" src="https://github.com/Code-With-Gowtham.png" width="260" height="260" alt="Portrait of Gowtham" />
       </div>
     </section>
 
     <!-- About -->
     <section class="about" id="about">
-
-      <div class="about-text">
-        <h2>About me</h2>
-        <p id="bio">
-          <br>      
-          I'm Gowtham, a Full Stack Developer and AI/ML enthusiast passionate about building intelligent, user-friendly applications.<br><br>
-          I work with Python, FastAPI, React, MySQL, REST APIs, and Machine Learning to develop practical solutions that combine reliable backend systems with responsive user interfaces.<br><br>
-          Through hands-on projects and internship experience, I'm continuously strengthening my skills in software development, problem-solving, and applied AI.<br><br>
-          I'm eager to contribute to innovative projects, collaborate with development teams, and build technology that solves real-world problems.<br><br>
-        </p>
-        <div class="stats">
-          <div>
-            <h3 id="projects-count">0</h3>
-            <p>Completed Projects</p>
-          </div>
-          <div>
-          </div>
+      <h2>About me</h2>
+      <div class="panel">
+        <div id="bio">
+          <p>I'm Gowtham, a Full Stack Developer and AI/ML enthusiast passionate about building intelligent, user-friendly applications.</p>
+          <p>I work with Python, FastAPI, React, MySQL, REST APIs, and Machine Learning to develop practical solutions that combine reliable backend systems with responsive user interfaces.</p>
+          <p>Through hands-on projects and internship experience, I'm continuously strengthening my skills in software development, problem-solving, and applied AI.</p>
+          <p>I'm eager to contribute to innovative projects, collaborate with development teams, and build technology that solves real-world problems.</p>
+        </div>
+        <div class="stats" id="stats" hidden>
+          <span id="projects-count"></span>
+          <span>Public repositories on GitHub</span>
         </div>
       </div>
     </section>
 
-    <!-- Education -->
-    <section class="education" id="education">
-      <div class="education-card">
-        <h2>Education</h2>
-        <h3>B.Tech - Artificial Intelligence and Data Science</h3>
-        <p class="education-institution">RVS College of Engineering and Technology, Coimbatore</p>
-        <div class="education-details">
-          <span>2023 - 2027</span>
-          <span>CGPA: 8.26</span>
-        </div>
-      </div>
+    <!-- Projects -->
+    <section class="projects" id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid" id="projects-list"><p>Loading projects…</p></div>
+    </section>
+
+    <!-- Tech stack and tools -->
+    <section class="skills-section" id="tech-stack">
+      <h2>Tech Stack</h2>
+      <h3>AI / Machine Learning</h3>
+      <ul class="chips">
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="28" height="28" alt="" />Python</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" width="28" height="28" alt="" />scikit-learn</li>
+          <li>Hugging Face Transformers</li>
+          <li>Sentiment Analysis</li>
+      </ul>
+      <h3>Backend and databases</h3>
+      <ul class="chips">
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" width="28" height="28" alt="" />FastAPI</li>
+          <li>REST APIs</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="28" height="28" alt="" />MySQL</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" width="28" height="28" alt="" />MongoDB</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" width="28" height="28" alt="" />Firebase</li>
+      </ul>
+      <h3>Frontend</h3>
+      <ul class="chips">
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="28" height="28" alt="" />React</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="28" height="28" alt="" />JavaScript</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="28" height="28" alt="" />HTML5</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="28" height="28" alt="" />CSS3</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" width="28" height="28" alt="" />Bootstrap</li>
+      </ul>
+      <h3>Tools</h3>
+      <ul class="chips">
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" width="28" height="28" alt="" />VS Code</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="28" height="28" alt="" />Git</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="28" height="28" alt="" />GitHub</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="28" height="28" alt="" />Docker</li>
+      </ul>
     </section>
 
     <!-- Internships -->
     <section class="internships" id="internships">
       <div class="internships-heading">
-        <h2>Internship</h2>
+        <h2>Internships</h2>
       </div>
       <div class="internship-grid">
-        <article class="internship-card">
+        <article class="internship-card panel">
           <h3>AI/ML Intern</h3>
           <h4>Carpediem Tech Innovations</h4>
           <p class="internship-date">Jun 2025 - Jul 2025</p>
@@ -97,7 +125,7 @@
             <li>Worked on diabetes prediction</li>
           </ul>
         </article>
-        <article class="internship-card">
+        <article class="internship-card panel">
           <h3>Web Development Intern</h3>
           <h4>Litz Tech</h4>
           <p class="internship-date">Dec 2025 - Jan 2026</p>
@@ -111,72 +139,46 @@
       </div>
     </section>
 
-    <!-- tech stack  -->
-     <h2 class="techstack">TECH STACK</h2>
-    <div align="center" class="tech-stack">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="30" alt="JavaScript" />
-      <img width="12" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="30" alt="React" />
-      <img width="12" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="30" alt="MySQL" />
-      <img width="12" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" height="30" alt="MongoDB" />
-      <img width="12" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="30" alt="HTML5" />
-      <img width="12" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="30" alt="CSS3" />
-      <img width="12" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" height="30" alt="Bootstrap" />
-      <img width="12" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="30" alt="Python" />
-      <img width="12" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" height="30" alt="FastAPI" />
-      <img width="12" />
-       
-    </div>
-
-    <!-- Projects -->
-    <section class="projects" id="projects">
-      <h2>Projects</h2>
-      <div class="projects-grid" id="projects-list"></div>
+    <!-- Education -->
+    <section class="education" id="education">
+      <h2>Education</h2>
+      <div class="education-card panel">
+        <h3>B.Tech - Artificial Intelligence and Data Science</h3>
+        <p class="education-institution">RVS College of Engineering and Technology, Coimbatore</p>
+        <div class="education-details">
+          <span>2023 - 2027</span>
+          <span>CGPA: 8.26</span>
+        </div>
+      </div>
     </section>
 
-    <!-- Tools Section -->
-<h2 class="tools-title">TOOLS</h2>
-<div align="center" class="tools-stack" style="margin-bottom: 2rem;">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" height="36" alt="VS Code" style="margin:0 10px;" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" height="36" alt="GitHub" style="margin:0 10px;" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="36" alt="Git" style="margin:0 10px;" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" height="30" alt="Docker" style="margin:0 10px;" />
-</div>
-
-    <!-- Contact Section -->
-<section class="contact" id="contact">
-  <h2 class="contact-title">Contact</h2>
-  <div class="contact-container">
-    <p>I'm always open to new opportunities, collaborations, or just a friendly chat! Reach out to me through any of the platforms below:</p>
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>I'm always open to new opportunities, collaborations, or just a friendly chat! Reach out to me through any of the platforms below:</p>
     <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact" />
       <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
-      <input type="text" name="name" placeholder="Your Name" required />
-      <input type="email" name="email" placeholder="Your Email" required />
-      <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+      <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required />
+      <input type="email" name="email" placeholder="Your Email" aria-label="Your email" required />
+      <textarea name="message" rows="4" placeholder="Your Message" aria-label="Your message" required></textarea>
       <button type="submit" class="btn primary" >Send Message</button>
     </form>
     <div class="contact-links">
-      <a href="mailto:gowthamvicky2526@gmail.com" class="contact-link" target="_blank">
-        <i class="fas fa-envelope"></i> Email
+      <a href="mailto:gowthamvicky2526@gmail.com" class="contact-link" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-envelope" aria-hidden="true"></i> Email
       </a>
-      <a href="https://github.com/Code-With-Gowtham" class="contact-link" target="_blank">
-        <i class="fab fa-github"></i> GitHub
+      <a href="https://github.com/Code-With-Gowtham" class="contact-link" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-github" aria-hidden="true"></i> GitHub
       </a>
-      <a href="https://www.linkedin.com/in/gowtham-p-3372682a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="contact-link" target="_blank">
-        <i class="fab fa-linkedin"></i> LinkedIn
+      <a href="https://www.linkedin.com/in/gowtham-p-3372682a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="contact-link" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
       </a>
     </div>
-  </div>
-</section>
+    </section>
+
+    <footer class="footer">Gowtham · AI / ML Engineer</footer>
 
     <script src="style.js"></script>
   </body>
-</html> 
+</html>
